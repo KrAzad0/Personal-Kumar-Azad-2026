@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumar Azad</title>
+<meta name="description" content="Kumar Azad — independent researcher in theoretical physics, mathematics and quantum computing.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMyODJjM2YiLz48dGV4dCB4PSIzMiIgeT0iNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmaWxsPSIjNGQ3Y2ZmIj5LQTwvdGV4dD48L3N2Zz4=">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kumar Azad">
+<meta property="og:description" content="Independent researcher — theoretical physics, mathematics and quantum computing.">
+<meta property="og:image" content="https://krazad0.github.io/profile.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#282c3f;
+    --bg-soft:#31364d;
+    --line:#3f4560;
+    --ink:#eceef5;
+    --muted:#a3a9c0;
+    --accent:#4d7cff;
+    --accent-soft:#7fa0ff;
+    --bar:#ffffff;
+    --bar-ink:#1f2333;
+    --display:"Jost",-apple-system,Segoe UI,sans-serif;
+    --body:"Source Sans 3",-apple-system,Segoe UI,sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-soft);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px;border-radius:2px}
+
+  /* ---------- top bar ---------- */
+  .bar{
+    position:sticky;top:0;z-index:50;background:var(--bar);color:var(--bar-ink);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;box-shadow:0 1px 0 rgba(0,0,0,.12);
+  }
+  .bar__name{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:-.01em;color:var(--bar-ink)}
+  .bar__name:hover{text-decoration:none}
+  .bar__links{display:flex;gap:26px}
+  .bar__links a{
+    color:var(--bar-ink);font-family:var(--display);font-weight:500;
+    font-size:.98rem;letter-spacing:.01em;
+  }
+  .bar__links a:hover{color:var(--accent);text-decoration:none}
+  .burger{
+    display:none;background:none;border:0;cursor:pointer;padding:6px;
+    flex-direction:column;gap:5px;
+  }
+  .burger span{display:block;width:30px;height:4px;border-radius:2px;background:var(--bar-ink)}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:72px 22px 60px}
+  .avatar{
+    width:210px;height:210px;border-radius:50%;object-fit:cover;
+    display:block;margin:0 auto 34px;background:var(--bg-soft);
+  }
+  .avatar--fallback{
+    display:none;place-items:center;font-family:var(--display);
+    font-size:4.2rem;font-weight:300;color:var(--muted);letter-spacing:.04em;
+    border:1px solid var(--line);
+  }
+  .hero h1{
+    font-family:var(--display);font-weight:300;font-size:clamp(2.4rem,7vw,3.4rem);
+    margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .hero p{
+    font-family:var(--display);font-weight:300;color:var(--muted);
+    margin:0 0 6px;font-size:clamp(1.05rem,3.4vw,1.32rem);
+  }
+  .icons{display:flex;justify-content:center;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .icons a{color:var(--accent);display:inline-flex;align-items:center}
+  .icons a:hover{color:var(--accent-soft)}
+  .icons svg{width:34px;height:34px;fill:currentColor}
+  .icons .cv{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1}
+
+  /* ---------- sections ---------- */
+  main{max-width:880px;margin:0 auto;padding:0 22px 90px}
+  section{padding-top:46px}
+  h2{
+    font-family:var(--display);font-weight:400;font-size:1.85rem;margin:0 0 4px;
+    letter-spacing:-.005em;
+  }
+  .rule{height:1px;background:var(--line);margin:14px 0 26px;border:0}
+  p{margin:0 0 18px}
+  .lede{color:#dfe2ee}
+
+  .entry{
+    display:grid;grid-template-columns:1fr auto;gap:4px 24px;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .entry:last-child{border-bottom:0}
+  .entry h3{
+    grid-column:1;font-family:var(--display);font-weight:500;font-size:1.12rem;
+    margin:0;color:var(--ink);
+  }
+  .entry .when{
+    grid-column:2;grid-row:1;font-family:var(--display);font-size:.88rem;
+    color:var(--muted);white-space:nowrap;padding-top:3px;
+  }
+  .entry .where{grid-column:1/-1;color:var(--accent-soft);font-size:.97rem;margin:2px 0 0}
+  .entry p.detail{grid-column:1/-1;margin:8px 0 0;color:var(--muted);font-size:.98rem}
+
+  .tag{
+    display:inline-block;font-family:var(--display);font-size:.72rem;font-weight:500;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--accent-soft);
+    border:1px solid var(--line);border-radius:999px;padding:2px 11px;margin-left:10px;
+    vertical-align:middle;
+  }
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 34px}
+  .skill{padding:14px 0;border-bottom:1px solid var(--line)}
+  .skill h4{
+    font-family:var(--display);font-weight:500;font-size:.79rem;letter-spacing:.11em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 6px;
+  }
+  .skill p{margin:0;font-size:1rem}
+
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain b{font-family:var(--display);font-weight:500;color:var(--ink)}
+
+  .contact{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;
+    padding:26px 28px;margin-top:8px;
+  }
+  .contact p:last-child{margin-bottom:0}
+
+  footer{
+    border-top:1px solid var(--line);padding:26px 22px 40px;text-align:center;
+    color:var(--muted);font-size:.9rem;
+  }
+
+  @media (max-width:760px){
+    .bar__links{
+      display:none;position:absolute;top:100%;left:0;right:0;background:var(--bar);
+      flex-direction:column;gap:0;padding:6px 0 14px;box-shadow:0 8px 18px rgba(0,0,0,.18);
+    }
+    .bar__links.open{display:flex}
+    .bar__links a{padding:11px 22px}
+    .burger{display:flex}
+    .hero{padding:52px 20px 44px}
+    .avatar{width:170px;height:170px}
+    .entry{grid-template-columns:1fr}
+    .entry .when{grid-column:1;grid-row:auto;padding-top:0;order:-1}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a href="#top" class="bar__name">Kumar Azad</a>
+  <nav class="bar__links" id="menu">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#education">Education</a>
+    <a href="#programs">Programs</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="hero" id="top">
+  <img src="https://krazad0.github.io/profile.jpg" alt="Kumar Azad" class="avatar" id="avatar">
+  <div class="avatar avatar--fallback" id="avatarFallback" aria-hidden="true">KA</div>
+
+  <h1>Kumar Azad</h1>
+  <p>Independent Researcher</p>
+  <p>Theoretical Physics · Mathematics · Quantum Computing</p>
+  <p>M.Sc. Mathematics, Mangalayatan University</p>
+
+  <div class="icons">
+    <a href="mailto:kumarazad9211p@gmail.com" aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 6.1L19.8 5H4.2Zm15.8 1.7-7.4 5.8a1 1 0 0 1-1.2 0L4 6.7v11.8c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V6.7Z"/></svg>
+    </a>
+    <a href="https://scholar.google.com/" aria-label="Google Scholar" title="Google Scholar">
+      <svg viewBox="0 0 24 24"><path d="M12 2 1 8.2l11 6.2 11-6.2L12 2Zm-6.4 9.4v4.1c0 2.4 2.9 4.3 6.4 4.3s6.4-1.9 6.4-4.3v-4.1L12 15.1l-6.4-3.7Z"/></svg>
+    </a>
+    <a href="https://github.com/KrAzad0" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.7.8 1 1.7 1 2.8 0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8Z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/kumar-azad-791012298/" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.8-2.84-1.8 0-2.07 1.36-2.07 2.75V21h-4V9.5Z"/></svg>
+    </a>
+    <a href="https://www.researchgate.net/profile/Kumar-Azad" aria-label="ResearchGate" title="ResearchGate">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2.6 5.4h2.8c1.7 0 2.8.9 2.8 2.4 0 1.1-.6 1.9-1.6 2.2l2 3.6h-1.9l-1.8-3.3h-.9v3.3H9.4V7.4Zm1.4 1.3v2.4h1.2c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2h-1.2Z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@thquantum-zero" aria-label="YouTube" title="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M23 12s0-3.5-.45-5.17a2.6 2.6 0 0 0-1.83-1.84C19.05 4.5 12 4.5 12 4.5s-7.05 0-8.72.49A2.6 2.6 0 0 0 1.45 6.83C1 8.5 1 12 1 12s0 3.5.45 5.17c.25.9.96 1.6 1.83 1.84 1.67.49 8.72.49 8.72.49s7.05 0 8.72-.49a2.6 2.6 0 0 0 1.83-1.84C23 15.5 23 12 23 12ZM9.75 15.27V8.73L15.5 12l-5.75 3.27Z"/></svg>
+    </a>
+    <a href="CV_Kumar_Azad.pdf" class="cv" aria-label="Curriculum vitae" title="CV">cv</a>
+  </div>
+</div>
+
+<main>
+
+  <section id="about">
+    <h2>About</h2><hr class="rule">
+    <p class="lede">I am an independent researcher working across theoretical physics, mathematics, artificial
+      intelligence and quantum computing, based in Bihar, India. My work centres on foundational questions,
+      computational modelling, and communicating difficult ideas clearly.</p>
+    <p>I am currently reading for an M.Sc. in Mathematics at Mangalayatan University, having read Physics at
+      SRM University, AP, and completed a Minor in Artificial Intelligence at IIT Ropar. That combination
+      shapes what I work on: rigorous mathematical structure — number theory, complex analysis, special
+      functions, differential geometry — brought to bear on problems in quantum mechanics, high-energy
+      physics and attosecond dynamics.</p>
+    <p>I am open to collaborations, doctoral positions and research assistantships. The quickest way to reach
+      me is <a href="mailto:kumarazad9211p@gmail.com">by email</a>.</p>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2><hr class="rule">
+
+    <div class="entry">
+      <h3>Hydrogen Atom Inside an Attosecond-Pulse-Filled Torus<span class="tag">Ongoing</span></h3>
+      <span class="when">2025 —</span>
+      <p class="where">Independent theoretical work</p>
+      <p class="detail">A hydrogen atom confined inside a torus filled with attosecond pulses. The work looks at
+        the role of topology in the confined geometry, computes quantum-mechanical properties of the bound
+        states, and extends toward a quantum-biology reading of the same system.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Mathematical Formulations from Ramanujan's Lost Notebook<span class="tag">Ongoing</span></h3>
+      <span class="when">2025 —</span>
+      <p class="where">Independent theoretical work</p>
+      <p class="detail">Reworking identities and series from the Lost Notebook into rigorous integral transforms
+        and analytic structures, with the aim of applying them to strong-interaction and field-theoretic
+        problems.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Positive Geometry in Scattering Amplitudes</h3>
+      <span class="when">2025</span>
+      <p class="where">ICTS–TIFR, Bengaluru · School for Advanced Topics in Particle Physics</p>
+      <p class="detail">Geometric formulations of scattering amplitudes and cosmological correlators, with a focus
+        on QCD kinematics, twistor-space mapping and amplituhedron geometry.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Electron Dynamics in Attosecond Laser–Torus Systems</h3>
+      <span class="when">2024</span>
+      <p class="where">WiSILS, IIT Jodhpur</p>
+      <p class="detail">Charged-particle dynamics under intense fields and toroidal confinement, modelled with
+        numerical solvers for the time-dependent Schrödinger equation.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2><hr class="rule">
+
+    <div class="entry">
+      <h3>M.Sc. Mathematics</h3>
+      <span class="when">Aug 2024 — Aug 2026</span>
+      <p class="where">Mangalayatan University (online)</p>
+      <p class="detail">Coursework through Semester III: real analysis, abstract algebra, general topology,
+        complex analysis, differential geometry, partial differential equations, functional analysis, measure
+        theory, numerical methods, operations research.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Minor in Artificial Intelligence</h3>
+      <span class="when">Oct 2024 — Oct 2025</span>
+      <p class="where">IIT Ropar</p>
+      <p class="detail">Open elective in robotics and mechanics. Capstone project: building a large language
+        model from scratch.</p>
+    </div>
+
+    <div class="entry">
+      <h3>M.Sc. Applied Physics <span class="tag">Withdrawn</span></h3>
+      <span class="when">Sep 2024 — Jul 2025</span>
+      <p class="where">Amity University, Gurugram</p>
+      <p class="detail">One year completed: quantum mechanics I–II, electrodynamics, statistical mechanics,
+        condensed matter physics I, atomic and molecular physics, computational physics, integrated physics
+        laboratories.</p>
+    </div>
+
+    <div class="entry">
+      <h3>B.Sc. Physics (Honours)</h3>
+      <span class="when">2021 — 2024</span>
+      <p class="where">SRM University, AP</p>
+      <p class="detail">Forty-six courses spanning classical and modern physics, quantum mechanics, solid state
+        physics, nuclear and particle physics, non-linear optics, mathematical physics and two research
+        projects.</p>
+    </div>
+  </section>
+
+  <section id="programs">
+    <h2>Schools &amp; Programs</h2><hr class="rule">
+    <ul class="plain">
+      <li><b>School for Advanced Topics in Particle Physics (SATPP)</b> — ICTS–TIFR, 2025</li>
+      <li><b>Positive Geometry in Scattering Amplitudes and Cosmological Correlators (POSGT)</b> — ICTS–TIFR, Feb 2025</li>
+      <li><b>Winter School on Intense Laser Science (WiSILS)</b> — IIT Jodhpur, Dec 2024. Six days on laser–matter interaction, theoretical and experimental formalism.</li>
+      <li><b>QUCAN QC101 Quantum Computing Course</b> — Dec 2024 – Mar 2025</li>
+      <li><b>Workshop on Quantum Computation</b> — IIT Delhi, 2024</li>
+      <li><b>Introductory Course on Quantum Computing</b> — I-HUB QTF, 2024</li>
+      <li><b>Conference on Algebraic Geometry in Mathematical Physics</b> · <b>Combinatorics in Fundamental Physics</b> — online, 2024</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2><hr class="rule">
+    <div class="grid">
+      <div class="skill">
+        <h4>Physics</h4>
+        <p>Quantum mechanics, quantum field theory, QCD, effective field theories, scattering theory, statistical physics, nuclear physics</p>
+      </div>
+      <div class="skill">
+        <h4>Mathematics</h4>
+        <p>Linear algebra, differential equations and PDEs, complex analysis, number theory, special functions, differential geometry</p>
+      </div>
+      <div class="skill">
+        <h4>Programming</h4>
+        <p>Python, C, C++, Java, MATLAB, JavaScript</p>
+      </div>
+      <div class="skill">
+        <h4>Quantum computing</h4>
+        <p>IBM Qiskit, variational algorithms, quantum machine learning, quantum optimisation</p>
+      </div>
+      <div class="skill">
+        <h4>Computational tools</h4>
+        <p>Mathematica, NumPy, SciPy, numerical TDSE solvers, Origin, Git</p>
+      </div>
+      <div class="skill">
+        <h4>Writing</h4>
+        <p>LaTeX, Overleaf, scientific papers, technical documentation, research presentations</p>
+      </div>
+      <div class="skill">
+        <h4>Languages</h4>
+        <p>English (professional), Hindi (native), Sanskrit (reading), Japanese (basic)</p>
+      </div>
+      <div class="skill">
+        <h4>Formal methods</h4>
+        <p>Lean — proof formalisation and mathematical verification</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2><hr class="rule">
+    <ul class="plain">
+      <li><b>IBM Quantum</b> (2025) — Quantum Diagonalization Algorithms; Quantum Machine Learning; Variational
+        Algorithm Design; Fundamentals of Quantum Algorithms; Qiskit Global Summer School: Quantum Excellence</li>
+      <li><b>Washington Institute</b> (2025) — Quantum Algorithms to Solve PDEs (Module 2); Quantum Algorithms for
+        Nonlinear Problems (Module 5)</li>
+      <li><b>QWorld &amp; C-DAC</b> (2025) — Quantum Computing QWorld, Bronze Level; Quantum Computing, C-DAC Hyderabad</li>
+      <li><b>NPTEL</b> — Algebra II (IMSc, 2025); Basic Linear Algebra (IIT Bombay, 2024); Fundamentals of Attosecond
+        Science and Technology (IIT Madras / Tirupati, 2024); Coherence and Quantum Entanglement (IIT Kanpur, 2024)</li>
+      <li><b>Wolfram U</b> (2024) — Daily Study Group: What Is ChatGPT Doing and Why Does It Work?</li>
+      <li><b>Coursera</b> (2024) — Google AI Essentials</li>
+      <li><b>MathWorks</b> (2023) — MATLAB Fundamentals</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2><hr class="rule">
+    <div class="contact">
+      <p><b>Email</b> · <a href="mailto:kumarazad9211p@gmail.com">kumarazad9211p@gmail.com</a></p>
+      <p><b>Elsewhere</b> ·
+        <a href="https://github.com/KrAzad0">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/kumar-azad-791012298/">LinkedIn</a> ·
+        <a href="https://www.researchgate.net/profile/Kumar-Azad">ResearchGate</a> ·
+        <a href="https://www.youtube.com/@thquantum-zero">YouTube</a> ·
+        <a href="https://krazad0.github.io/think-ai/">Think.AI</a>
+      </p>
+      <p>Mathurapur, Bihar, India. I read email most days and reply to research enquiries first.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Kumar Azad</footer>
+
+<script>
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Show initials if profile.jpg is missing
+  var avatar = document.getElementById('avatar');
+  avatar.addEventListener('error', function () {
+    avatar.style.display = 'none';
+    document.getElementById('avatarFallback').style.display = 'grid';
+  });
+</script>
+</body>
+</html>
